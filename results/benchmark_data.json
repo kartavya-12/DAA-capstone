@@ -1,0 +1,148 @@
+{
+  "merge_sort": [
+    {
+      "input_size": 10,
+      "metric": "10 parcels",
+      "time_ms": 0.035,
+      "complexity": "O(n log n)"
+    },
+    {
+      "input_size": 100,
+      "metric": "100 parcels",
+      "time_ms": 0.6625,
+      "complexity": "O(n log n)"
+    },
+    {
+      "input_size": 500,
+      "metric": "500 parcels",
+      "time_ms": 2.1636,
+      "complexity": "O(n log n)"
+    },
+    {
+      "input_size": 1000,
+      "metric": "1000 parcels",
+      "time_ms": 5.1445,
+      "complexity": "O(n log n)"
+    }
+  ],
+  "knapsack": [
+    {
+      "input_size": 10,
+      "capacity": 30,
+      "metric": "10 parcels, W=30",
+      "time_ms": 0.3729,
+      "complexity": "O(n * W)"
+    },
+    {
+      "input_size": 100,
+      "capacity": 50,
+      "metric": "100 parcels, W=50",
+      "time_ms": 2.294,
+      "complexity": "O(n * W)"
+    },
+    {
+      "input_size": 500,
+      "capacity": 80,
+      "metric": "500 parcels, W=80",
+      "time_ms": 18.4574,
+      "complexity": "O(n * W)"
+    },
+    {
+      "input_size": 1000,
+      "capacity": 100,
+      "metric": "1000 parcels, W=100",
+      "time_ms": 44.1524,
+      "complexity": "O(n * W)"
+    }
+  ],
+  "dijkstra": [
+    {
+      "input_size": 5,
+      "edges": 7,
+      "metric": "5 vertices, 7 edges",
+      "time_ms": 0.011,
+      "complexity": "O((V + E) log V)"
+    },
+    {
+      "input_size": 20,
+      "edges": 33,
+      "metric": "20 vertices, 33 edges",
+      "time_ms": 0.0458,
+      "complexity": "O((V + E) log V)"
+    },
+    {
+      "input_size": 50,
+      "edges": 87,
+      "metric": "50 vertices, 87 edges",
+      "time_ms": 0.0808,
+      "complexity": "O((V + E) log V)"
+    },
+    {
+      "input_size": 100,
+      "edges": 178,
+      "metric": "100 vertices, 178 edges",
+      "time_ms": 0.2419,
+      "complexity": "O((V + E) log V)"
+    }
+  ],
+  "nearest_neighbor": [
+    {
+      "input_size": 5,
+      "metric": "5 stops",
+      "time_ms": 0.067,
+      "complexity": "O(V^2)"
+    },
+    {
+      "input_size": 20,
+      "metric": "20 stops",
+      "time_ms": 1.372,
+      "complexity": "O(V^2)"
+    },
+    {
+      "input_size": 50,
+      "metric": "50 stops",
+      "time_ms": 5.9679,
+      "complexity": "O(V^2)"
+    },
+    {
+      "input_size": 100,
+      "metric": "100 stops",
+      "time_ms": 44.6312,
+      "complexity": "O(V^2)"
+    }
+  ],
+  "summary_table": [
+    {
+      "parcels": 10,
+      "locations": 5,
+      "merge_sort_ms": 0.035,
+      "knapsack_ms": 0.3729,
+      "dijkstra_ms": 0.011,
+      "nearest_neighbor_ms": 0.067
+    },
+    {
+      "parcels": 100,
+      "locations": 20,
+      "merge_sort_ms": 0.6625,
+      "knapsack_ms": 2.294,
+      "dijkstra_ms": 0.0458,
+      "nearest_neighbor_ms": 1.372
+    },
+    {
+      "parcels": 500,
+      "locations": 50,
+      "merge_sort_ms": 2.1636,
+      "knapsack_ms": 18.4574,
+      "dijkstra_ms": 0.0808,
+      "nearest_neighbor_ms": 5.9679
+    },
+    {
+      "parcels": 1000,
+      "locations": 100,
+      "merge_sort_ms": 5.1445,
+      "knapsack_ms": 44.1524,
+      "dijkstra_ms": 0.2419,
+      "nearest_neighbor_ms": 44.6312
+    }
+  ]
+}

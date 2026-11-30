@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-Courier Planner | DAA Capstone Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          <div class="brand-text">
+            <h2>Mini-Courier</h2>
+            <span class="badge-academic">DAA CAPSTONE</span>
+          </div>
+        </div>
+        <p class="university-tag">K.R. Mangalam University</p>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="nav-item active" data-page="page-overview">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">System Overview</span>
+        </button>
+        <button class="nav-item" data-page="page-parcels">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label">Parcel Prioritization</span>
+          <span class="nav-sub">Merge Sort</span>
+        </button>
+        <button class="nav-item" data-page="page-knapsack">
+          <span class="nav-icon">🎒</span>
+          <span class="nav-label">Packing Optimization</span>
+          <span class="nav-sub">0/1 Knapsack DP</span>
+        </button>
+        <button class="nav-item" data-page="page-network">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">Delivery Network</span>
+          <span class="nav-sub">Dijkstra Shortest Path</span>
+        </button>
+        <button class="nav-item" data-page="page-route">
+          <span class="nav-icon">🚚</span>
+          <span class="nav-label">Route Optimization</span>
+          <span class="nav-sub">Nearest Neighbor TSP</span>
+        </button>
+        <button class="nav-item" data-page="page-benchmarks">
+          <span class="nav-icon">📈</span>
+          <span class="nav-label">Performance Analysis</span>
+          <span class="nav-sub">Empirical Runtime</span>
+        </button>
+        <button class="nav-item" data-page="page-learning">
+          <span class="nav-icon">🎓</span>
+          <span class="nav-label">Algorithm Learning Center</span>
+          <span class="nav-sub">Viva & Pseudocode</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="dataset-selector-card">
+          <label for="datasetSelect">Active Dataset</label>
+          <select id="datasetSelect" onchange="switchDataset(this.value)">
+            <option value="small" selected>Small (10P / 5L - Viva Demo)</option>
+            <option value="medium">Medium (100P / 20L)</option>
+            <option value="large">Large (500P / 50L)</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="page-title-group">
+          <h1 id="pageHeading">System Overview</h1>
+          <p id="pageSubheading">Integrated Algorithmic Logistics Pipeline</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" onclick="openGenerateModal()">⚡ Generate Random Dataset</button>
+          <button class="btn btn-primary" onclick="runCompletePlan()">🚀 Execute Full Algorithmic Plan</button>
+        </div>
+      </header>
+
+      <!-- Toast / Notification container -->
+      <div id="toastContainer" class="toast-container"></div>
+
+      <!-- PAGE 1: OVERVIEW -->
+      <section id="page-overview" class="page-view active">
+        <!-- KPI Metrics Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrap bg-blue-soft">📦</div>
+            <div class="stat-info">
+              <span class="stat-label">Total Parcels</span>
+              <h3 id="statTotalParcels">0</h3>
+              <span class="stat-trend">In Queue</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap bg-cyan-soft">📍</div>
+            <div class="stat-info">
+              <span class="stat-label">Network Hubs</span>
+              <h3 id="statTotalLocations">0</h3>
+              <span class="stat-trend" id="statTotalRoads">0 Connected Roads</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap bg-emerald-soft">✅</div>
+            <div class="stat-info">
+              <span class="stat-label">Packed Parcels</span>
+              <h3 id="statPackedParcels">0</h3>
+              <span class="stat-trend" id="statPackingValue">Value: ₹0.00</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap bg-amber-soft">🛣️</div>
+            <div class="stat-info">
+              <span class="stat-label">Route Distance</span>
+              <h3 id="statTotalDistance">0.0 km</h3>
+              <span class="stat-trend" id="statRouteStops">0 Customer Stops</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle Capacity Bar & Plan Banner -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <h3>Vehicle Capacity Utilization</h3>
+            <span class="badge" id="capacityBadge">0 / 25 kg</span>
+          </div>
+          <div class="card-body">
+            <div class="capacity-bar-container">
+              <div id="capacityBarFill" class="capacity-bar-fill" style="width: 0%;"></div>
+            </div>
+            <div class="capacity-stats mt-2">
+              <span id="capacityUsedText">Utilized: 0 kg</span>
+              <span id="capacityRemainingText">Available: 25 kg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overview Two Column Layout -->
+        <div class="two-column-grid mt-4">
+          <!-- Active Delivery Route Sequence -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Optimized TSP Tour Sequence</h3>
+              <button class="btn btn-sm btn-outline" onclick="navigateTo('page-route')">View Route Planner</button>
+            </div>
+            <div class="card-body">
+              <div id="overviewRouteSequence" class="route-stops-timeline">
+                <p class="text-muted">Click "Execute Full Algorithmic Plan" to generate route.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Network Visual Preview -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Network Map Canvas</h3>
+              <button class="btn btn-sm btn-outline" onclick="navigateTo('page-network')">Open Full Network</button>
+            </div>
+            <div class="card-body text-center">
+              <div class="canvas-container mini-canvas">
+                <svg id="overviewSvgCanvas" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: PARCEL PRIORITIZATION (MERGE SORT) -->
+      <section id="page-parcels" class="page-view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Parcel Management & Prioritization</h3>
+              <p class="card-subtitle">Manual Divide & Conquer Merge Sort | Complexity: O(n log n) Time, O(n) Space</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline" onclick="openAddParcelModal()">+ Add New Parcel</button>
+              <button class="btn btn-primary" onclick="runMergeSort()">⚡ Run Merge Sort</button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="tab-buttons mb-3">
+              <button class="tab-btn active" id="tabAllParcels" onclick="toggleParcelView('all')">All Parcels</button>
+              <button class="tab-btn" id="tabSortedParcels" onclick="toggleParcelView('sorted')">Sorted by Priority & Deadline</button>
+              <button class="tab-btn" id="tabSortTrace" onclick="toggleParcelView('trace')">Merge Sort Trace Logs</button>
+            </div>
+
+            <!-- Parcels Table Container -->
+            <div id="parcelsTableContainer" class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Parcel ID</th>
+                    <th>Customer Name</th>
+                    <th>Destination</th>
+                    <th>Weight (kg)</th>
+                    <th>Deadline</th>
+                    <th>Priority (1-5)</th>
+                    <th>Value (₹)</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="parcelsTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Merge Sort Trace View -->
+            <div id="sortTraceContainer" class="trace-view hidden">
+              <div class="alert alert-info mb-3">
+                <strong>Divide and Conquer Merge Steps:</strong> Showing intermediate recursive splits and merge combinations.
+              </div>
+              <div id="sortTraceList" class="trace-steps-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: PACKING OPTIMIZATION (0/1 KNAPSACK DP) -->
+      <section id="page-knapsack" class="page-view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Vehicle Packing Optimization (0/1 Knapsack)</h3>
+              <p class="card-subtitle">Bottom-Up Tabulation Dynamic Programming | Complexity: O(n × W) Time, O(n × W) Space</p>
+            </div>
+            <div class="header-actions-inline">
+              <div class="input-inline">
+                <label for="vehicleCapacityInput">Vehicle Capacity (kg):</label>
+                <input type="number" id="vehicleCapacityInput" value="25" min="1" max="500">
+              </div>
+              <button class="btn btn-primary" onclick="runKnapsack()">🎒 Compute Optimal Packing</button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <!-- Knapsack Results Summary Cards -->
+            <div class="stats-grid mb-4">
+              <div class="stat-card">
+                <div class="stat-label">Max Achievable Value</div>
+                <h3 id="knapMaxValue">₹0.00</h3>
+                <span class="stat-trend text-success">Optimal Delivery Revenue</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Weight Utilized</div>
+                <h3 id="knapTotalWeight">0 kg</h3>
+                <span class="stat-trend" id="knapRemainingCap">Available: 25 kg</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Selected Parcels</div>
+                <h3 id="knapSelectedCount">0</h3>
+                <span class="stat-trend text-primary">To be dispatched</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Rejected Parcels</div>
+                <h3 id="knapRejectedCount">0</h3>
+                <span class="stat-trend text-danger">Deferred to next trip</span>
+              </div>
+            </div>
+
+            <div class="two-column-grid">
+              <!-- Selected Parcels -->
+              <div class="panel">
+                <div class="panel-header bg-emerald-light">
+                  <h4>✅ Selected Parcels for Packing</h4>
+                </div>
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Destination</th>
+                        <th>Weight</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody id="knapSelectedTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Rejected Parcels -->
+              <div class="panel">
+                <div class="panel-header bg-red-light">
+                  <h4>❌ Rejected Parcels (Exceeds Capacity)</h4>
+                </div>
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Destination</th>
+                        <th>Weight</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody id="knapRejectedTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- DP Table Visualization -->
+            <div class="card mt-4">
+              <div class="card-header">
+                <h4>Dynamic Programming Table: dp[i][w]</h4>
+                <span class="badge badge-info" id="dpDimensionsBadge">Table Dimension</span>
+              </div>
+              <div class="card-body">
+                <p class="text-muted mb-2">Rows represent parcel subsets {1..i}; columns represent weight capacity limits {0..W}. High values highlighted.</p>
+                <div id="dpTableWrapper" class="dp-table-container">
+                  <table id="dpVisualTable" class="dp-grid-table"></table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Backtracking Steps -->
+            <div class="card mt-4">
+              <div class="card-header">
+                <h4>Backtracking Decision Trace</h4>
+              </div>
+              <div class="card-body">
+                <div id="knapBacktrackingList" class="backtracking-steps-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: DELIVERY NETWORK (DIJKSTRA) -->
+      <section id="page-network" class="page-view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Delivery Network Graph & Shortest Paths</h3>
+              <p class="card-subtitle">Dijkstra's Single-Source Shortest Path using Min-Heap | Complexity: O((V + E) log V)</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline" onclick="openAddLocationModal()">+ Add Location</button>
+              <button class="btn btn-outline" onclick="openAddRoadModal()">+ Add Road Edge</button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <!-- Dijkstra Route Query Toolbar -->
+            <div class="dijkstra-toolbar mb-3">
+              <div class="input-inline">
+                <label for="dijkstraSource">Source Location:</label>
+                <select id="dijkstraSource"></select>
+              </div>
+              <div class="input-inline">
+                <label for="dijkstraTarget">Target (Optional):</label>
+                <select id="dijkstraTarget">
+                  <option value="">-- All Reachable Locations --</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" onclick="runDijkstra()">🧭 Calculate Shortest Path</button>
+            </div>
+
+            <!-- Interactive Network Graph Canvas -->
+            <div class="canvas-card">
+              <div class="canvas-header">
+                <span class="canvas-title">Interactive Delivery Road Network (Weighted Undirected Graph)</span>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-dot depot-dot"></span> Depot</span>
+                  <span class="legend-item"><span class="legend-dot customer-dot"></span> Customer Node</span>
+                  <span class="legend-item"><span class="legend-line route-line"></span> Shortest / Active Path</span>
+                </div>
+              </div>
+              <div class="canvas-container">
+                <svg id="networkSvgCanvas" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+            </div>
+
+            <!-- Shortest Paths Result Display -->
+            <div class="two-column-grid mt-4">
+              <div class="card">
+                <div class="card-header">
+                  <h4>Computed Shortest Distances from Source</h4>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Destination Vertex</th>
+                          <th>Shortest Distance (km)</th>
+                          <th>Reconstructed Path</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dijkstraDistancesTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h4>Edge Relaxation History (Min-Heap Trace)</h4>
+                </div>
+                <div class="card-body">
+                  <div id="relaxationTraceContainer" class="relaxation-log-container"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: ROUTE OPTIMIZATION (NEAREST NEIGHBOR TSP) -->
+      <section id="page-route" class="page-view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Delivery Route Optimization (Traveling Salesperson Problem)</h3>
+              <p class="card-subtitle">Nearest Neighbor Greedy Approximation Heuristic | Complexity: O(V²)</p>
+            </div>
+            <div class="header-actions-inline">
+              <div class="input-inline">
+                <label for="tspDepotSelect">Courier Depot:</label>
+                <select id="tspDepotSelect"></select>
+              </div>
+              <button class="btn btn-primary" onclick="runTSP()">🚚 Compute TSP Tour</button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <!-- Route Stats -->
+            <div class="stats-grid mb-4">
+              <div class="stat-card">
+                <div class="stat-label">Total Tour Distance</div>
+                <h3 id="tspTotalDistance">0.0 km</h3>
+                <span class="stat-trend text-primary">Round Trip (Depot to Depot)</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Customer Stops Visited</div>
+                <h3 id="tspStopsCount">0</h3>
+                <span class="stat-trend text-success">All Required Locations</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Journey Legs</div>
+                <h3 id="tspSegmentsCount">0</h3>
+                <span class="stat-trend" id="tspDirectVsDetour">Including Detours</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Approximation Quality</div>
+                <h3 class="text-amber">Greedy Heuristic</h3>
+                <span class="stat-trend">Locally Optimal Decisions</span>
+              </div>
+            </div>
+
+            <!-- Route Canvas -->
+            <div class="canvas-card mb-4">
+              <div class="canvas-header">
+                <span class="canvas-title">Visualized TSP Delivery Route</span>
+                <span class="badge badge-success" id="routeStatusBadge">Depot Tour</span>
+              </div>
+              <div class="canvas-container">
+                <svg id="tspRouteSvgCanvas" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+            </div>
+
+            <!-- Journey Segments Table -->
+            <div class="card">
+              <div class="card-header">
+                <h4>Turn-by-Turn Journey Segments</h4>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Leg #</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th>Distance (km)</th>
+                        <th>Road Traversal (Dijkstra Fallback)</th>
+                        <th>Leg Type</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tspSegmentsTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-warning mt-4">
+              <strong>Academic Note on TSP Approximation:</strong> Nearest Neighbor is a greedy heuristic that always selects the closest unvisited location. While highly practical with O(V²) runtime, it does not guarantee the global optimal TSP tour and can sometimes suffer from expensive closing legs back to the depot. Exact TSP requires exponential time O(2ⁿ × n²).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: PERFORMANCE BENCHMARKS -->
+      <section id="page-benchmarks" class="page-view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Empirical Performance Benchmarking & Complexity Analysis</h3>
+              <p class="card-subtitle">Measured execution times using Python's time.perf_counter() across multiple input scales</p>
+            </div>
+            <button class="btn btn-primary" onclick="triggerLiveBenchmark()">⚡ Re-run Benchmarks</button>
+          </div>
+
+          <div class="card-body">
+            <!-- Benchmark Results Table -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h4>Empirical Runtime Measurements (Averaged Over Multiple Iterations)</h4>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Scale</th>
+                        <th>Input Parcels (n)</th>
+                        <th>Network Locations (V)</th>
+                        <th>Merge Sort O(n log n)</th>
+                        <th>0/1 Knapsack O(n·W)</th>
+                        <th>Dijkstra O((V+E)log V)</th>
+                        <th>Nearest Neighbor O(V²)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="benchmarkTableBody">
+                      <!-- Populated dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Generated Runtime Comparison Charts -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h4>Generated Matplotlib Runtime Analysis Charts</h4>
+                <p class="card-subtitle">Real charts rendered and saved directly in results/charts/</p>
+              </div>
+              <div class="card-body">
+                <div class="charts-gallery-grid">
+                  <div class="chart-box">
+                    <h5>Algorithm Comparison (Combined)</h5>
+                    <img id="chartImgComparison" src="/results/charts/algorithm_comparison.png" alt="Algorithm Comparison Chart" onclick="openChartZoom(this.src)">
+                  </div>
+                  <div class="chart-box">
+                    <h5>Merge Sort Runtime Curve</h5>
+                    <img id="chartImgMergeSort" src="/results/charts/merge_sort_runtime.png" alt="Merge Sort Runtime Chart" onclick="openChartZoom(this.src)">
+                  </div>
+                  <div class="chart-box">
+                    <h5>0/1 Knapsack DP Runtime Curve</h5>
+                    <img id="chartImgKnapsack" src="/results/charts/knapsack_runtime.png" alt="Knapsack Runtime Chart" onclick="openChartZoom(this.src)">
+                  </div>
+                  <div class="chart-box">
+                    <h5>Dijkstra Min-Heap Runtime Curve</h5>
+                    <img id="chartImgDijkstra" src="/results/charts/dijkstra_runtime.png" alt="Dijkstra Runtime Chart" onclick="openChartZoom(this.src)">
+                  </div>
+                  <div class="chart-box">
+                    <h5>Nearest Neighbor TSP Runtime Curve</h5>
+                    <img id="chartImgTSP" src="/results/charts/nearest_neighbor_runtime.png" alt="Nearest Neighbor TSP Runtime Chart" onclick="openChartZoom(this.src)">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Complexity Breakdown Table -->
+            <div class="card">
+              <div class="card-header">
+                <h4>Theoretical vs Practical Complexity Summary</h4>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Algorithm</th>
+                        <th>Paradigm</th>
+                        <th>Time Complexity (Best)</th>
+                        <th>Time Complexity (Average)</th>
+                        <th>Time Complexity (Worst)</th>
+                        <th>Space Complexity</th>
+                        <th>Empirical Observation</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Merge Sort</strong></td>
+                        <td>Divide & Conquer</td>
+                        <td><code>O(n log n)</code></td>
+                        <td><code>O(n log n)</code></td>
+                        <td><code>O(n log n)</code></td>
+                        <td><code>O(n)</code> auxiliary</td>
+                        <td>Guaranteed predictable logarithmic growth; highly stable.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>0/1 Knapsack</strong></td>
+                        <td>Dynamic Programming</td>
+                        <td><code>O(n · W)</code></td>
+                        <td><code>O(n · W)</code></td>
+                        <td><code>O(n · W)</code></td>
+                        <td><code>O(n · W)</code> table</td>
+                        <td>Pseudo-polynomial; linear in parcels and vehicle capacity.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Dijkstra's Algorithm</strong></td>
+                        <td>Greedy with Min-Heap</td>
+                        <td><code>O((V + E) log V)</code></td>
+                        <td><code>O((V + E) log V)</code></td>
+                        <td><code>O((V + E) log V)</code></td>
+                        <td><code>O(V + E)</code></td>
+                        <td>Extremely fast; priority queue minimizes relaxation checks.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Nearest Neighbor TSP</strong></td>
+                        <td>Greedy Approximation</td>
+                        <td><code>O(V²)</code></td>
+                        <td><code>O(V²)</code></td>
+                        <td><code>O(V²)</code></td>
+                        <td><code>O(V)</code></td>
+                        <td>Scales quadratically with number of delivery locations.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 7: ALGORITHM LEARNING CENTER (VIVA PREP) -->
+      <section id="page-learning" class="page-view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Algorithm Learning Center & University Viva Preparation</h3>
+              <p class="card-subtitle">Comprehensive theory, pseudocode, step-by-step logic, and defense Q&A for K.R. Mangalam University Viva</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <!-- Learning Tabs -->
+            <div class="tab-buttons mb-4">
+              <button class="tab-btn active" onclick="switchLearningModule('module-merge')">1. Merge Sort</button>
+              <button class="tab-btn" onclick="switchLearningModule('module-knap')">2. 0/1 Knapsack</button>
+              <button class="tab-btn" onclick="switchLearningModule('module-dijkstra')">3. Dijkstra</button>
+              <button class="tab-btn" onclick="switchLearningModule('module-tsp')">4. Nearest Neighbor TSP</button>
+              <button class="tab-btn" onclick="switchLearningModule('module-viva')">5. Top 40+ Viva Questions</button>
+            </div>
+
+            <!-- MODULE 1: MERGE SORT -->
+            <div id="module-merge" class="learning-content active">
+              <div class="learning-hero">
+                <h4>Module 1: Parcel Prioritization using Merge Sort</h4>
+                <p>Divide and Conquer sorting algorithm ensuring higher-priority parcels are delivered first, with earlier deadlines as secondary tie-breaker.</p>
+              </div>
+
+              <div class="two-column-grid mt-3">
+                <div>
+                  <h5>Key Properties</h5>
+                  <ul class="learning-list">
+                    <li><strong>Design Paradigm:</strong> Divide and Conquer (Divide, Conquer, Combine).</li>
+                    <li><strong>Stability:</strong> Yes (relative order of identical items preserved).</li>
+                    <li><strong>Recurrence Relation:</strong> <code>T(n) = 2T(n/2) + O(n)</code>.</li>
+                    <li><strong>Master Theorem Case:</strong> Case 2, giving <code>Θ(n log n)</code>.</li>
+                    <li><strong>Auxiliary Space:</strong> <code>O(n)</code> for temporary merge sub-arrays.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h5>Manual Pseudocode</h5>
+                  <pre class="code-block"><code>FUNCTION merge_sort(parcels):
+    IF length(parcels) <= 1:
+        RETURN parcels
+    mid = length(parcels) // 2
+    left = merge_sort(parcels[0 : mid])
+    right = merge_sort(parcels[mid : end])
+    RETURN merge(left, right)
+
+FUNCTION merge(left, right):
+    result = []
+    WHILE left NOT EMPTY AND right NOT EMPTY:
+        IF compare_parcels(left[0], right[0]) <= 0:
+            result.append(pop_first(left))
+        ELSE:
+            result.append(pop_first(right))
+    append_remaining(result, left)
+    append_remaining(result, right)
+    RETURN result</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODULE 2: KNAPSACK -->
+            <div id="module-knap" class="learning-content">
+              <div class="learning-hero">
+                <h4>Module 2: Optimal Package Selection using 0/1 Knapsack</h4>
+                <p>Tabulation Dynamic Programming maximizing total parcel delivery value while strictly respecting courier vehicle weight capacity.</p>
+              </div>
+
+              <div class="two-column-grid mt-3">
+                <div>
+                  <h5>State Definition & Recurrence</h5>
+                  <p>Let <code>dp[i][w]</code> be the maximum delivery value achievable using a subset of the first <code>i</code> parcels with maximum allowable weight <code>w</code>.</p>
+                  <div class="formula-box">
+                    <code>dp[i][w] = dp[i-1][w]</code> (if weight[i-1] &gt; w)<br>
+                    <code>dp[i][w] = max(dp[i-1][w], value[i-1] + dp[i-1][w - weight[i-1]])</code> (otherwise)
+                  </div>
+                  <h5 class="mt-3">Why Greedy Fails:</h5>
+                  <p>In 0/1 Knapsack, items cannot be broken into fractions. Selecting highest value-to-weight ratio items greedily may leave wasted empty capacity, resulting in suboptimal total value. Dynamic Programming guarantees global optimality.</p>
+                </div>
+
+                <div>
+                  <h5>Manual Pseudocode</h5>
+                  <pre class="code-block"><code>FUNCTION knapsack_01_dp(parcels, W):
+    n = length(parcels)
+    dp = array[n + 1][W + 1] initialized to 0
+    FOR i FROM 1 TO n:
+        wt = parcels[i-1].weight
+        val = parcels[i-1].value
+        FOR w FROM 0 TO W:
+            IF wt <= w:
+                dp[i][w] = MAX(dp[i-1][w], val + dp[i-1][w - wt])
+            ELSE:
+                dp[i][w] = dp[i-1][w]
+    RETURN backtrack_solution(dp, parcels, W)</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODULE 3: DIJKSTRA -->
+            <div id="module-dijkstra" class="learning-content">
+              <div class="learning-hero">
+                <h4>Module 3: Shortest Path calculation using Dijkstra's Algorithm</h4>
+                <p>Computes shortest distances between delivery locations on the road network using a Min-Heap priority queue.</p>
+              </div>
+
+              <div class="two-column-grid mt-3">
+                <div>
+                  <h5>Key Concepts & Relaxation</h5>
+                  <ul class="learning-list">
+                    <li><strong>Edge Relaxation:</strong> If <code>dist[u] + weight(u, v) &lt; dist[v]</code>, update <code>dist[v]</code> and set <code>pred[v] = u</code>.</li>
+                    <li><strong>Priority Queue:</strong> Using Python's <code>heapq</code> reduces minimum node extraction from <code>O(V)</code> to <code>O(log V)</code>.</li>
+                    <li><strong>Total Complexity:</strong> <code>O((V + E) log V)</code>.</li>
+                    <li><strong>Constraint:</strong> All road weights must be non-negative (distances are strictly positive).</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h5>Manual Pseudocode</h5>
+                  <pre class="code-block"><code>FUNCTION dijkstra(graph, source):
+    FOR EACH vertex v IN graph:
+        dist[v] = INFINITY, pred[v] = NULL
+    dist[source] = 0
+    pq = MinHeap()
+    pq.push((0, source))
+    WHILE pq IS NOT EMPTY:
+        curr_dist, u = pq.pop()
+        IF curr_dist > dist[u]: CONTINUE
+        FOR EACH (neighbor v, weight w) IN graph[u]:
+            IF dist[u] + w < dist[v]:
+                dist[v] = dist[u] + w
+                pred[v] = u
+                pq.push((dist[v], v))
+    RETURN dist, pred</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODULE 4: TSP -->
+            <div id="module-tsp" class="learning-content">
+              <div class="learning-hero">
+                <h4>Module 4: Delivery Route Optimization using Nearest Neighbor TSP</h4>
+                <p>Approximation algorithm constructing a closed delivery circuit starting from Depot, visiting all customer stops, and returning to Depot.</p>
+              </div>
+
+              <div class="two-column-grid mt-3">
+                <div>
+                  <h5>Heuristic Logic & Dijkstra Detours</h5>
+                  <ul class="learning-list">
+                    <li>Start at Depot; mark as visited.</li>
+                    <li>At current node <code>u</code>, find unvisited node <code>v</code> with smallest distance <code>dist(u, v)</code>.</li>
+                    <li>If no direct road exists between <code>u</code> and <code>v</code>, the shortest path from Dijkstra's algorithm is automatically traversed!</li>
+                    <li>Move to <code>v</code>, mark visited, repeat until all stops are visited.</li>
+                    <li>Return from last customer stop back to the Depot.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h5>Manual Pseudocode</h5>
+                  <pre class="code-block"><code>FUNCTION nearest_neighbor_tsp(graph, depot, targets):
+    dist_matrix = all_pairs_dijkstra(graph)
+    unvisited = SET(targets)
+    current = depot
+    tour = [depot]
+    WHILE unvisited NOT EMPTY:
+        nearest = ARGMIN(v IN unvisited, dist_matrix[current][v])
+        tour.append(nearest)
+        unvisited.remove(nearest)
+        current = nearest
+    tour.append(depot) // Return to depot
+    RETURN tour</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODULE 5: TOP 40+ VIVA QUESTIONS -->
+            <div id="module-viva" class="learning-content">
+              <div class="learning-hero">
+                <h4>Curated DAA Viva Examination Preparation (40+ Questions & Answers)</h4>
+                <p>Defend and explain every algorithmic choice during your academic assessment at K.R. Mangalam University.</p>
+              </div>
+
+              <div id="vivaQuestionsList" class="viva-questions-accordion mt-3">
+                <!-- Dynamically loaded accordion of questions and answers -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD PARCEL -->
+  <div id="addParcelModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New Parcel</h3>
+        <button class="modal-close" onclick="closeModal('addParcelModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addParcelForm" onsubmit="submitAddParcel(event)">
+          <div class="form-group">
+            <label>Parcel ID:</label>
+            <input type="text" id="addPid" placeholder="e.g. P101" required>
+          </div>
+          <div class="form-group">
+            <label>Customer Name:</label>
+            <input type="text" id="addCustomer" placeholder="e.g. Rahul Sharma" required>
+          </div>
+          <div class="form-group">
+            <label>Destination Location ID:</label>
+            <select id="addDestination" required></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Weight (kg):</label>
+              <input type="number" id="addWeight" value="3" min="1" max="100" required>
+            </div>
+            <div class="form-group">
+              <label>Deadline (Hour 9-21):</label>
+              <input type="number" id="addDeadline" value="14" min="9" max="21" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Priority (1-5):</label>
+              <select id="addPriority">
+                <option value="1">1 - Standard</option>
+                <option value="2">2 - Low</option>
+                <option value="3" selected>3 - Medium</option>
+                <option value="4">4 - High</option>
+                <option value="5">5 - Critical / Express</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Delivery Value (₹):</label>
+              <input type="number" id="addValue" value="120.0" step="0.5" min="10" required>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('addParcelModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Parcel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD LOCATION -->
+  <div id="addLocationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Delivery Location</h3>
+        <button class="modal-close" onclick="closeModal('addLocationModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="submitAddLocation(event)">
+          <div class="form-group">
+            <label>Location ID:</label>
+            <input type="text" id="addLocId" placeholder="e.g. LOC_10" required>
+          </div>
+          <div class="form-group">
+            <label>Location Name:</label>
+            <input type="text" id="addLocName" placeholder="e.g. Sohna Road Junction" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>X Coordinate (100-800):</label>
+              <input type="number" id="addLocX" value="450" min="50" max="850" required>
+            </div>
+            <div class="form-group">
+              <label>Y Coordinate (100-500):</label>
+              <input type="number" id="addLocY" value="300" min="50" max="550" required>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('addLocationModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Location</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD ROAD -->
+  <div id="addRoadModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Road Connection</h3>
+        <button class="modal-close" onclick="closeModal('addRoadModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="submitAddRoad(event)">
+          <div class="form-group">
+            <label>From Location:</label>
+            <select id="roadFromSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label>To Location:</label>
+            <select id="roadToSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label>Road Distance (km):</label>
+            <input type="number" id="roadDistanceInput" value="5.5" step="0.1" min="0.5" max="50" required>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('addRoadModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Road</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GENERATE RANDOM DATASET -->
+  <div id="generateModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Generate Random Test Dataset</h3>
+        <button class="modal-close" onclick="closeModal('generateModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="submitGenerateDataset(event)">
+          <div class="form-group">
+            <label>Number of Parcels (n):</label>
+            <input type="number" id="genParcelsCount" value="15" min="5" max="500" required>
+          </div>
+          <div class="form-group">
+            <label>Number of Delivery Locations (V):</label>
+            <input type="number" id="genLocationsCount" value="7" min="3" max="50" required>
+          </div>
+          <div class="form-group">
+            <label>Random Seed (for reproducibility):</label>
+            <input type="number" id="genSeed" value="42" required>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('generateModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Generate & Load</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ZOOM CHART -->
+  <div id="chartModal" class="modal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3>Algorithm Runtime Performance Chart</h3>
+        <button class="modal-close" onclick="closeModal('chartModal')">&times;</button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="modalChartImg" src="" alt="Zoomed Chart" style="max-width: 100%; height: auto; border-radius: 8px;">
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "name": "Courier Dataset (10 parcels, 5 locations)",
+    "parcels_count": 10,
+    "locations_count": 5,
+    "depot_id": "Depot"
+  },
+  "locations": [
+    {
+      "id": "Depot",
+      "name": "Depot (Central Hub)",
+      "x": 450.0,
+      "y": 300.0,
+      "type": "depot"
+    },
+    {
+      "id": "LOC_01",
+      "name": "Sector 14 Market",
+      "x": 750.0,
+      "y": 300.0,
+      "type": "customer"
+    },
+    {
+      "id": "LOC_02",
+      "name": "Cyber City Phase 2",
+      "x": 450.0,
+      "y": 480.0,
+      "type": "customer"
+    },
+    {
+      "id": "LOC_03",
+      "name": "Golf Course Road",
+      "x": 150.0,
+      "y": 300.0,
+      "type": "customer"
+    },
+    {
+      "id": "LOC_04",
+      "name": "Sohna Road Tech Park",
+      "x": 450.0,
+      "y": 120.0,
+      "type": "customer"
+    }
+  ],
+  "roads": [
+    {
+      "from": "Depot",
+      "to": "LOC_01",
+      "distance": 6.7
+    },
+    {
+      "from": "Depot",
+      "to": "LOC_02",
+      "distance": 4.6
+    },
+    {
+      "from": "Depot",
+      "to": "LOC_03",
+      "distance": 8.8
+    },
+    {
+      "from": "LOC_01",
+      "to": "LOC_02",
+      "distance": 7.1
+    },
+    {
+      "from": "LOC_02",
+      "to": "LOC_03",
+      "distance": 4.6
+    },
+    {
+      "from": "LOC_03",
+      "to": "LOC_04",
+      "distance": 5.6
+    },
+    {
+      "from": "LOC_04",
+      "to": "LOC_01",
+      "distance": 3.2
+    },
+    {
+      "from": "LOC_04",
+      "to": "LOC_02",
+      "distance": 6.6
+    }
+  ],
+  "parcels": [
+    {
+      "parcel_id": "P001",
+      "customer_name": "Siddharth Jain",
+      "destination": "LOC_01",
+      "weight": 5,
+      "deadline": 12,
+      "priority": 2,
+      "value": 180.63
+    },
+    {
+      "parcel_id": "P002",
+      "customer_name": "Aditya Nair",
+      "destination": "LOC_04",
+      "weight": 6,
+      "deadline": 12,
+      "priority": 3,
+      "value": 205.09
+    },
+    {
+      "parcel_id": "P003",
+      "customer_name": "Pooja Hegde",
+      "destination": "LOC_04",
+      "weight": 5,
+      "deadline": 12,
+      "priority": 1,
+      "value": 177.16
+    },
+    {
+      "parcel_id": "P004",
+      "customer_name": "Rishi Kapoor",
+      "destination": "LOC_04",
+      "weight": 7,
+      "deadline": 12,
+      "priority": 3,
+      "value": 267.68
+    },
+    {
+      "parcel_id": "P005",
+      "customer_name": "Aarav Sharma",
+      "destination": "LOC_04",
+      "weight": 4,
+      "deadline": 17,
+      "priority": 1,
+      "value": 138.86
+    },
+    {
+      "parcel_id": "P006",
+      "customer_name": "Tanvi Desai",
+      "destination": "LOC_01",
+      "weight": 5,
+      "deadline": 18,
+      "priority": 4,
+      "value": 280.74
+    },
+    {
+      "parcel_id": "P007",
+      "customer_name": "Rishi Kapoor",
+      "destination": "LOC_01",
+      "weight": 3,
+      "deadline": 15,
+      "priority": 3,
+      "value": 170.42
+    },
+    {
+      "parcel_id": "P008",
+      "customer_name": "Devansh Sen",
+      "destination": "LOC_04",
+      "weight": 3,
+      "deadline": 16,
+      "priority": 4,
+      "value": 252.16
+    },
+    {
+      "parcel_id": "P009",
+      "customer_name": "Isha Malhotra",
+      "destination": "LOC_01",
+      "weight": 2,
+      "deadline": 10,
+      "priority": 1,
+      "value": 88.76
+    },
+    {
+      "parcel_id": "P010",
+      "customer_name": "Siddharth Jain",
+      "destination": "LOC_01",
+      "weight": 11,
+      "deadline": 20,
+      "priority": 3,
+      "value": 366.35
+    }
+  ]
+}
